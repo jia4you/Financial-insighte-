@@ -1,106 +1,1079 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>💰 Financial Insight AI</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      display: flex;
-      justify-content: center;
-      padding: 40px 10px;
-    }
-    .container {
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      max-width: 500px;
-      width: 100%;
-    }
-    h1 {
-      color: #2d3748;
-      text-align: center;
-    }
-    textarea {
-      width: 100%;
-      padding: 15px;
-      margin: 15px 0;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      font-size: 16px;
-      resize: vertical;
-    }
-    button {
-      background-color: #2b6cb0;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      cursor: pointer;
-      width: 100%;
-      font-size: 16px;
-    }
-    button:hover {
-      background-color: #2c5282;
-    }
-    .response {
-      margin-top: 20px;
-      background: #edf2f7;
-      padding: 15px;
-      border-radius: 10px;
-      min-height: 50px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery List App</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2E7D32;
+            --accent-color: #8BC34A;
+            --background-color: #f5f5f5;
+            --card-color: #ffffff;
+            --text-color: #333333;
+            --text-light: #757575;
+            --error-color: #f44336;
+            --warning-color: #ff9800;
+            --border-radius: 8px;
+            --box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 0;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--error-color);
+        }
+
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+
+        .card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-container input {
+            margin-right: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-checkbox {
+            margin-right: 15px;
+        }
+
+        .list-item-content {
+            flex-grow: 1;
+        }
+
+        .list-item-title {
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .list-item-subtitle {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .list-item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            background-color: #e0e0e0;
+            color: var(--text-color);
+        }
+
+        .badge-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .category-chip {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            background-color: #e0e0e0;
+            cursor: pointer;
+        }
+
+        .category-chip.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #bdbdbd;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--card-color);
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>💰 Financial Insight AI</h1>
-    <p>Ask a financial question and get AI-powered insights!</p>
-    <textarea id="question" rows="4" placeholder="E.g. Should I invest in gold in 2025?"></textarea>
-    <button onclick="askAI()">Ask AI</button>
-    <div class="response" id="response">AI response will appear here.</div>
-  </div>
+    <header>
+        <div class="container header-content">
+            <h1>Grocery List</h1>
+            <div>
+                <button id="btnNewList" class="btn">New List</button>
+            </div>
+        </div>
+    </header>
 
-  <script>
-    const apiKey = "AIzaSyBIjZ1Zj1ZMO2JWUE3XNpDPmc0ewgYHqPE"; // ❗ Replace with your real Gemini API Key
+    <main class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="lists">My Lists</div>
+            <div class="tab" data-tab="categories">Categories</div>
+            <div class="tab" data-tab="stats">Statistics</div>
+        </div>
 
-    async function askAI() {
-      const question = document.getElementById("question").value.trim();
-      const responseBox = document.getElementById("response");
-      
-      if (!question) {
-        responseBox.innerText = "❗ Please enter a question.";
-        return;
-      }
+        <div id="lists" class="tab-content active">
+            <div id="lists-container">
+                <!-- Lists will be loaded here -->
+            </div>
+        </div>
 
-      responseBox.innerText = "⏳ Thinking...";
+        <div id="categories" class="tab-content">
+            <div class="card">
+                <h2>Categories</h2>
+                <div id="categories-container">
+                    <!-- Categories will be loaded here -->
+                </div>
+                <button id="btnAddCategory" class="btn">Add Category</button>
+            </div>
+        </div>
 
-      try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=" + apiKey, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: question }] }]
-          })
+        <div id="stats" class="tab-content">
+            <div class="card">
+                <h2>Statistics</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Lists</div>
+                        <div class="stat-value" id="total-lists">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Items</div>
+                        <div class="stat-value" id="total-items">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Completed Items</div>
+                        <div class="stat-value" id="completed-items">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Items</div>
+                        <div class="stat-value" id="pending-items">0</div>
+                    </div>
+                </div>
+                <div id="category-stats">
+                    <h3>Items by Category</h3>
+                    <div id="category-chart">
+                        <!-- Chart will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New List Modal -->
+    <div id="newListModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New List</h2>
+                <button class="btn btn-outline" id="closeNewListModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="listName">List Name</label>
+                    <input type="text" id="listName" placeholder="Enter list name">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelNewList">Cancel</button>
+                <button class="btn" id="saveNewList">Create List</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- List Detail Modal -->
+    <div id="listDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="listDetailTitle">List Details</h2>
+                <button class="btn btn-outline" id="closeListDetailModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="list-items-container">
+                    <!-- List items will be loaded here -->
+                </div>
+                <button id="btnAddItem" class="btn">Add Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Item</h2>
+                <button class="btn btn-outline" id="closeAddItemModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" placeholder="Enter item name">
+                </div>
+                <div class="form-group">
+                    <label for="itemQuantity">Quantity</label>
+                    <input type="number" id="itemQuantity" value="1" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <div id="category-chips">
+                        <!-- Category chips will be loaded here -->
+                    </div>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="itemImportant">
+                    <label for="itemImportant">Important</label>
+                </div>
+                <div class="form-group">
+                    <label for="itemNotes">Notes</label>
+                    <textarea id="itemNotes" placeholder="Optional notes"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAddItem">Cancel</button>
+                <button class="btn" id="saveItem">Add Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div id="addCategoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Category</h2>
+                <button class="btn btn-outline" id="closeAddCategoryModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" placeholder="Enter category name">
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <div id="color-picker">
+                        <!-- Color options will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelAddCategory">Cancel</button>
+                <button class="btn" id="saveCategory">Add Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let groceryLists = JSON.parse(localStorage.getItem('groceryLists')) || [];
+        let groceryItems = JSON.parse(localStorage.getItem('groceryItems')) || [];
+        let categories = JSON.parse(localStorage.getItem('categories')) || [
+            { id: '1', name: 'Fruits', color: '#FF5252' },
+            { id: '2', name: 'Vegetables', color: '#4CAF50' },
+            { id: '3', name: 'Dairy', color: '#2196F3' },
+            { id: '4', name: 'Meat', color: '#795548' },
+            { id: '5', name: 'Bakery', color: '#FF9800' },
+            { id: '6', name: 'Beverages', color: '#9C27B0' },
+            { id: '7', name: 'Snacks', color: '#FFEB3B' },
+            { id: '8', name: 'Frozen', color: '#00BCD4' },
+            { id: '9', name: 'Canned Goods', color: '#607D8B' },
+            { id: '10', name: 'Uncategorized', color: '#9E9E9E' }
+        ];
+        
+        // Current state
+        let currentListId = null;
+        let selectedCategory = 'Uncategorized';
+        let selectedColor = '#4CAF50';
+
+        // DOM elements
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const listsContainer = document.getElementById('lists-container');
+        const categoriesContainer = document.getElementById('categories-container');
+        const listItemsContainer = document.getElementById('list-items-container');
+        const categoryChips = document.getElementById('category-chips');
+        const colorPicker = document.getElementById('color-picker');
+
+        // Modals
+        const newListModal = document.getElementById('newListModal');
+        const listDetailModal = document.getElementById('listDetailModal');
+        const addItemModal = document.getElementById('addItemModal');
+        const addCategoryModal = document.getElementById('addCategoryModal');
+
+        // Buttons
+        document.getElementById('btnNewList').addEventListener('click', () => {
+            document.getElementById('listName').value = '';
+            newListModal.style.display = 'flex';
         });
 
-        const data = await res.json();
+        document.getElementById('btnAddCategory').addEventListener('click', () => {
+            document.getElementById('categoryName').value = '';
+            selectedColor = '#4CAF50';
+            renderColorPicker();
+            addCategoryModal.style.display = 'flex';
+        });
 
-        if (data.candidates && data.candidates.length > 0) {
-          responseBox.innerText = data.candidates[0].content.parts[0].text;
-        } else {
-          responseBox.innerText = "⚠️ No response from AI.";
+        // Modal close buttons
+        document.getElementById('closeNewListModal').addEventListener('click', () => {
+            newListModal.style.display = 'none';
+        });
+
+        document.getElementById('closeListDetailModal').addEventListener('click', () => {
+            listDetailModal.style.display = 'none';
+        });
+
+        document.getElementById('closeAddItemModal').addEventListener('click', () => {
+            addItemModal.style.display = 'none';
+        });
+
+        document.getElementById('closeAddCategoryModal').addEventListener('click', () => {
+            addCategoryModal.style.display = 'none';
+        });
+
+        // Cancel buttons
+        document.getElementById('cancelNewList').addEventListener('click', () => {
+            newListModal.style.display = 'none';
+        });
+
+        document.getElementById('cancelAddItem').addEventListener('click', () => {
+            addItemModal.style.display = 'none';
+        });
+
+        document.getElementById('cancelAddCategory').addEventListener('click', () => {
+            addCategoryModal.style.display = 'none';
+        });
+
+        // Save buttons
+        document.getElementById('saveNewList').addEventListener('click', () => {
+            const listName = document.getElementById('listName').value.trim();
+            if (listName) {
+                const newList = {
+                    id: Date.now().toString(),
+                    title: listName,
+                    createdAt: new Date().toISOString(),
+                    isPinned: false
+                };
+                groceryLists.push(newList);
+                saveData();
+                renderLists();
+                newListModal.style.display = 'none';
+            }
+        });
+
+        document.getElementById('saveItem').addEventListener('click', () => {
+            const itemName = document.getElementById('itemName').value.trim();
+            const quantity = parseInt(document.getElementById('itemQuantity').value) || 1;
+            const isImportant = document.getElementById('itemImportant').checked;
+            const notes = document.getElementById('itemNotes').value.trim();
+            
+            if (itemName && currentListId) {
+                const newItem = {
+                    id: Date.now().toString(),
+                    listId: currentListId,
+                    name: itemName,
+                    quantity: quantity,
+                    category: selectedCategory,
+                    notes: notes || null,
+                    isCompleted: false,
+                    isImportant: isImportant,
+                    createdAt: new Date().toISOString(),
+                    completedAt: null
+                };
+                groceryItems.push(newItem);
+                saveData();
+                renderListItems(currentListId);
+                addItemModal.style.display = 'none';
+                
+                // Reset form
+                document.getElementById('itemName').value = '';
+                document.getElementById('itemQuantity').value = '1';
+                document.getElementById('itemImportant').checked = false;
+                document.getElementById('itemNotes').value = '';
+                selectedCategory = 'Uncategorized';
+                renderCategoryChips();
+            }
+        });
+
+        document.getElementById('saveCategory').addEventListener('click', () => {
+            const categoryName = document.getElementById('categoryName').value.trim();
+            if (categoryName) {
+                const newCategory = {
+                    id: Date.now().toString(),
+                    name: categoryName,
+                    color: selectedColor
+                };
+                categories.push(newCategory);
+                saveData();
+                renderCategories();
+                addCategoryModal.style.display = 'none';
+            }
+        });
+
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+                
+                if (tab.dataset.tab === 'stats') {
+                    updateStatistics();
+                }
+            });
+        });
+
+        // Initialize the app
+        function init() {
+            saveData(); // Save default categories if they don't exist
+            renderLists();
+            renderCategories();
+            renderCategoryChips();
+            renderColorPicker();
+            
+            // Add Item button in list detail
+            document.getElementById('btnAddItem').addEventListener('click', () => {
+                document.getElementById('itemName').value = '';
+                document.getElementById('itemQuantity').value = '1';
+                document.getElementById('itemImportant').checked = false;
+                document.getElementById('itemNotes').value = '';
+                selectedCategory = 'Uncategorized';
+                renderCategoryChips();
+                addItemModal.style.display = 'flex';
+            });
         }
-      } catch (error) {
-        console.error(error);
-        responseBox.innerText = "❌ Error fetching response.";
-      }
-    }
-  </script>
+
+        // Render functions
+        function renderLists() {
+            if (groceryLists.length === 0) {
+                listsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i>🛒</i>
+                        <h3>No Grocery Lists</h3>
+                        <p>Tap the "New List" button to create your first list</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            listsContainer.innerHTML = '';
+            groceryLists.forEach(list => {
+                const items = groceryItems.filter(item => item.listId === list.id);
+                const completedCount = items.filter(item => item.isCompleted).length;
+                
+                const listElement = document.createElement('div');
+                listElement.className = 'card';
+                listElement.innerHTML = `
+                    <div class="list-item">
+                        <div class="list-item-content">
+                            <div class="list-item-title">${list.title}</div>
+                            <div class="list-item-subtitle">
+                                ${items.length} items • Created ${formatDate(list.createdAt)}
+                            </div>
+                        </div>
+                        <div class="list-item-actions">
+                            <span class="badge ${completedCount === items.length && items.length > 0 ? 'badge-primary' : ''}">
+                                ${completedCount}/${items.length}
+                            </span>
+                            <button class="btn btn-outline btn-view-list" data-id="${list.id}">View</button>
+                            <button class="btn btn-outline btn-danger btn-delete-list" data-id="${list.id}">Delete</button>
+                        </div>
+                    </div>
+                `;
+                listsContainer.appendChild(listElement);
+            });
+            
+            // Add event listeners to view buttons
+            document.querySelectorAll('.btn-view-list').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentListId = btn.dataset.id;
+                    const list = groceryLists.find(l => l.id === currentListId);
+                    document.getElementById('listDetailTitle').textContent = list.title;
+                    renderListItems(currentListId);
+                    listDetailModal.style.display = 'flex';
+                });
+            });
+
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.btn-delete-list').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    deleteList(btn.dataset.id);
+                });
+            });
+        }
+
+        function renderListItems(listId) {
+            const items = groceryItems.filter(item => item.listId === listId && !item.isCompleted);
+            const completedItems = groceryItems.filter(item => item.listId === listId && item.isCompleted);
+            
+            if (items.length === 0 && completedItems.length === 0) {
+                listItemsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i>🛍️</i>
+                        <h3>No Items</h3>
+                        <p>Tap the "Add Item" button to add items to your list</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            listItemsContainer.innerHTML = '';
+            
+            if (items.length > 0) {
+                items.forEach(item => {
+                    const category = categories.find(c => c.name === item.category) || { color: '#9E9E9E' };
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'list-item';
+                    itemElement.innerHTML = `
+                        <div class="list-item-checkbox">
+                            <input type="checkbox" id="item-${item.id}" ${item.isCompleted ? 'checked' : ''}>
+                        </div>
+                        <div class="list-item-content">
+                            <div class="list-item-title">${item.name}</div>
+                            <div class="list-item-subtitle">
+                                Qty: ${item.quantity} • 
+                                <span style="color: ${category.color}">${item.category}</span>
+                                ${item.notes ? '• ' + item.notes : ''}
+                            </div>
+                        </div>
+                        <div class="list-item-actions">
+                            ${item.isImportant ? '<span class="badge badge-warning">!</span>' : ''}
+                            <button class="btn btn-outline btn-edit-item" data-id="${item.id}">Edit</button>
+                            <button class="btn btn-outline btn-danger btn-delete-item" data-id="${item.id}">Delete</button>
+                        </div>
+                    `;
+                    listItemsContainer.appendChild(itemElement);
+                    
+                    // Add event listeners
+                    document.getElementById(`item-${item.id}`).addEventListener('change', (e) => {
+                        item.isCompleted = e.target.checked;
+                        item.completedAt = item.isCompleted ? new Date().toISOString() : null;
+                        saveData();
+                        renderListItems(listId);
+                    });
+                    
+                    document.querySelector(`.btn-edit-item[data-id="${item.id}"]`).addEventListener('click', () => {
+                        editItem(item);
+                    });
+                    
+                    document.querySelector(`.btn-delete-item[data-id="${item.id}"]`).addEventListener('click', () => {
+                        deleteItem(item.id);
+                    });
+                });
+            }
+            
+            if (completedItems.length > 0) {
+                const completedHeader = document.createElement('div');
+                completedHeader.className = 'list-item';
+                completedHeader.innerHTML = `
+                    <div style="width: 100%; padding: 10px 0; color: #757575;">
+                        <strong>Completed (${completedItems.length})</strong>
+                    </div>
+                `;
+                listItemsContainer.appendChild(completedHeader);
+                
+                completedItems.forEach(item => {
+                    const category = categories.find(c => c.name === item.category) || { color: '#9E9E9E' };
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'list-item';
+                    itemElement.style.opacity = '0.7';
+                    itemElement.innerHTML = `
+                        <div class="list-item-checkbox">
+                            <input type="checkbox" id="item-${item.id}" ${item.isCompleted ? 'checked' : ''}>
+                        </div>
+                        <div class="list-item-content">
+                            <div class="list-item-title" style="text-decoration: line-through;">${item.name}</div>
+                            <div class="list-item-subtitle">
+                                Qty: ${item.quantity} • 
+                                <span style="color: ${category.color}">${item.category}</span>
+                                ${item.notes ? '• ' + item.notes : ''}
+                            </div>
+                        </div>
+                        <div class="list-item-actions">
+                            <button class="btn btn-outline btn-edit-item" data-id="${item.id}">Edit</button>
+                            <button class="btn btn-outline btn-danger btn-delete-item" data-id="${item.id}">Delete</button>
+                        </div>
+                    `;
+                    listItemsContainer.appendChild(itemElement);
+                    
+                    // Add event listeners
+                    document.getElementById(`item-${item.id}`).addEventListener('change', (e) => {
+                        item.isCompleted = e.target.checked;
+                        item.completedAt = item.isCompleted ? new Date().toISOString() : null;
+                        saveData();
+                        renderListItems(listId);
+                    });
+                    
+                    document.querySelector(`.btn-edit-item[data-id="${item.id}"]`).addEventListener('click', () => {
+                        editItem(item);
+                    });
+                    
+                    document.querySelector(`.btn-delete-item[data-id="${item.id}"]`).addEventListener('click', () => {
+                        deleteItem(item.id);
+                    });
+                });
+            }
+        }
+
+        function renderCategories() {
+            if (categories.length === 0) {
+                categoriesContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i>📋</i>
+                        <h3>No Categories</h3>
+                        <p>Tap the "Add Category" button to create your first category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            categoriesContainer.innerHTML = '';
+            categories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'list-item';
+                categoryElement.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <div style="width: 20px; height: 20px; border-radius: 50%; background-color: ${category.color};"></div>
+                        <div>${category.name}</div>
+                    </div>
+                    ${category.name !== 'Uncategorized' ? `
+                    <button class="btn btn-outline btn-danger btn-delete-category" data-id="${category.id}">Delete</button>
+                    ` : ''}
+                `;
+                categoriesContainer.appendChild(categoryElement);
+                
+                if (category.name !== 'Uncategorized') {
+                    document.querySelector(`.btn-delete-category[data-id="${category.id}"]`).addEventListener('click', () => {
+                        deleteCategory(category.id);
+                    });
+                }
+            });
+        }
+
+        function renderCategoryChips() {
+            categoryChips.innerHTML = '';
+            categories.forEach(category => {
+                const chip = document.createElement('span');
+                chip.className = `category-chip ${selectedCategory === category.name ? 'selected' : ''}`;
+                chip.style.backgroundColor = selectedCategory === category.name ? category.color : `${category.color}30`;
+                chip.style.color = selectedCategory === category.name ? 'white' : category.color;
+                chip.style.border = selectedCategory === category.name ? `1px solid ${category.color}` : 'none';
+                chip.textContent = category.name;
+                chip.addEventListener('click', () => {
+                    selectedCategory = category.name;
+                    renderCategoryChips();
+                });
+                categoryChips.appendChild(chip);
+            });
+        }
+
+        function renderColorPicker() {
+            const colors = [
+                '#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE', 
+                '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#69F0AE', 
+                '#B2FF59', '#EEFF41', '#FFFF00', '#FFD740', '#FFAB40', 
+                '#FF6E40', '#5D4037', '#616161', '#9E9E9E', '#607D8B'
+            ];
+            
+            colorPicker.innerHTML = '';
+            colors.forEach(color => {
+                const colorOption = document.createElement('div');
+                colorOption.style.display = 'inline-block';
+                colorOption.style.width = '30px';
+                colorOption.style.height = '30px';
+                colorOption.style.margin = '5px';
+                colorOption.style.borderRadius = '50%';
+                colorOption.style.backgroundColor = color;
+                colorOption.style.cursor = 'pointer';
+                colorOption.style.border = selectedColor === color ? '2px solid #333' : 'none';
+                colorOption.addEventListener('click', () => {
+                    selectedColor = color;
+                    renderColorPicker();
+                });
+                colorPicker.appendChild(colorOption);
+            });
+        }
+
+        function updateStatistics() {
+            document.getElementById('total-lists').textContent = groceryLists.length;
+            document.getElementById('total-items').textContent = groceryItems.length;
+            document.getElementById('completed-items').textContent = groceryItems.filter(item => item.isCompleted).length;
+            document.getElementById('pending-items').textContent = groceryItems.filter(item => !item.isCompleted).length;
+            
+            // Category distribution
+            const categoryStats = {};
+            categories.forEach(category => {
+                const count = groceryItems.filter(item => item.category === category.name).length;
+                if (count > 0) {
+                    categoryStats[category.name] = {
+                        count: count,
+                        color: category.color
+                    };
+                }
+            });
+            
+            let chartHTML = '<div style="margin-top: 20px;">';
+            if (Object.keys(categoryStats).length === 0) {
+                chartHTML += '<p>No items to display</p>';
+            } else {
+                Object.entries(categoryStats).forEach(([name, data]) => {
+                    const percentage = (data.count / groceryItems.length * 100).toFixed(1);
+                    chartHTML += `
+                        <div style="margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>${name}</span>
+                                <span>${data.count} (${percentage}%)</span>
+                            </div>
+                            <div style="height: 10px; background-color: #eee; border-radius: 5px;">
+                                <div style="width: ${percentage}%; height: 100%; background-color: ${data.color}; border-radius: 5px;"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            chartHTML += '</div>';
+            
+            document.getElementById('category-chart').innerHTML = chartHTML;
+        }
+
+        // Helper functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+
+        function saveData() {
+            localStorage.setItem('groceryLists', JSON.stringify(groceryLists));
+            localStorage.setItem('groceryItems', JSON.stringify(groceryItems));
+            localStorage.setItem('categories', JSON.stringify(categories));
+        }
+
+        function editItem(item) {
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemQuantity').value = item.quantity;
+            document.getElementById('itemImportant').checked = item.isImportant;
+            document.getElementById('itemNotes').value = item.notes || '';
+            selectedCategory = item.category;
+            renderCategoryChips();
+            
+            // Change the save button to update
+            const saveBtn = document.getElementById('saveItem');
+            const originalOnClick = saveBtn.onclick;
+            saveBtn.textContent = 'Update Item';
+            
+            saveBtn.onclick = function() {
+                const itemName = document.getElementById('itemName').value.trim();
+                const quantity = parseInt(document.getElementById('itemQuantity').value) || 1;
+                const isImportant = document.getElementById('itemImportant').checked;
+                const notes = document.getElementById('itemNotes').value.trim();
+                
+                if (itemName) {
+                    const itemIndex = groceryItems.findIndex(i => i.id === item.id);
+                    if (itemIndex !== -1) {
+                        groceryItems[itemIndex].name = itemName;
+                        groceryItems[itemIndex].quantity = quantity;
+                        groceryItems[itemIndex].category = selectedCategory;
+                        groceryItems[itemIndex].notes = notes || null;
+                        groceryItems[itemIndex].isImportant = isImportant;
+                        
+                        saveData();
+                        renderListItems(currentListId);
+                        addItemModal.style.display = 'none';
+                        
+                        // Reset the save button
+                        saveBtn.textContent = 'Add Item';
+                        saveBtn.onclick = originalOnClick;
+                        
+                        // Reset form
+                        document.getElementById('itemName').value = '';
+                        document.getElementById('itemQuantity').value = '1';
+                        document.getElementById('itemImportant').checked = false;
+                        document.getElementById('itemNotes').value = '';
+                        selectedCategory = 'Uncategorized';
+                        renderCategoryChips();
+                    }
+                }
+            };
+            
+            addItemModal.style.display = 'flex';
+        }
+
+        function deleteItem(itemId) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                groceryItems = groceryItems.filter(item => item.id !== itemId);
+                saveData();
+                renderListItems(currentListId);
+            }
+        }
+
+        function deleteList(listId) {
+            const list = groceryLists.find(l => l.id === listId);
+            if (!list) return;
+            
+            if (confirm(`Are you sure you want to delete the "${list.title}" list? This will also delete all items in the list.`)) {
+                // Remove all items from the list
+                groceryItems = groceryItems.filter(item => item.listId !== listId);
+                
+                // Remove the list
+                groceryLists = groceryLists.filter(l => l.id !== listId);
+                saveData();
+                renderLists();
+            }
+        }
+
+        function deleteCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+            
+            if (confirm(`Are you sure you want to delete the "${category.name}" category? Items will be moved to "Uncategorized".`)) {
+                // Update items with this category
+                groceryItems.forEach(item => {
+                    if (item.category === category.name) {
+                        item.category = 'Uncategorized';
+                    }
+                });
+                
+                // Remove the category
+                categories = categories.filter(c => c.id !== categoryId);
+                saveData();
+                renderCategories();
+                renderCategoryChips();
+                
+                // If we're viewing a list, refresh it
+                if (currentListId) {
+                    renderListItems(currentListId);
+                }
+            }
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Initialize the app
+        init();
+    </script>
 </body>
 </html>
