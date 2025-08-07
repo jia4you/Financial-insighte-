@@ -1,106 +1,1570 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>💰 Financial Insight AI</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fa;
-      display: flex;
-      justify-content: center;
-      padding: 40px 10px;
-    }
-    .container {
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-      max-width: 500px;
-      width: 100%;
-    }
-    h1 {
-      color: #2d3748;
-      text-align: center;
-    }
-    textarea {
-      width: 100%;
-      padding: 15px;
-      margin: 15px 0;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      font-size: 16px;
-      resize: vertical;
-    }
-    button {
-      background-color: #2b6cb0;
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      cursor: pointer;
-      width: 100%;
-      font-size: 16px;
-    }
-    button:hover {
-      background-color: #2c5282;
-    }
-    .response {
-      margin-top: 20px;
-      background: #edf2f7;
-      padding: 15px;
-      border-radius: 10px;
-      min-height: 50px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Money Mastery - Earn with Mobile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 20px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(45deg, #ffd700, #ff8c00, #ffd700);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: #e0e0ff;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff8c00, #ffd700, #ff8c00);
+            background-size: 200% 200%;
+            color: #1a1a2e;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 20px 10px;
+            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: buttonPulse 2s infinite;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.7);
+            background-position: 100% 50%;
+        }
+        
+        @keyframes buttonPulse {
+            0%, 100% { box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5); }
+            50% { box-shadow: 0 8px 25px rgba(255, 140, 0, 0.8), 0 0 30px rgba(255, 215, 0, 0.5); }
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            min-width: 150px;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffd700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #e0e0ff;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+        
+        .video-placeholder {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: linear-gradient(135deg, #ff8c00, #ffd700, #ff6b35);
+            background-size: 300% 300%;
+            animation: videoBackground 4s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        @keyframes videoBackground {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .play-icon {
+            position: absolute;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.9);
+            z-index: 2;
+            transition: all 0.3s ease;
+            animation: playIconPulse 2s infinite;
+        }
+        
+        @keyframes playIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .video-placeholder:hover .play-icon {
+            transform: scale(1.2);
+            color: #fff;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            padding: 30px;
+            color: white;
+            z-index: 3;
+        }
+        
+        .video-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .video-description {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff8c00, #ffd700, #ff8c00);
+            background-size: 200% 200%;
+            animation: borderGlow 3s infinite;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            color: #ffd700;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+        
+        .feature-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0ff;
+        }
+        
+        .steps {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 50px 40px;
+            margin: 60px 0;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            color: #ffd700;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff8c00, #ffd700, #ff8c00);
+            border-radius: 2px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .step:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .step-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffd700;
+            min-width: 80px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 30px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .step-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e0e0ff;
+        }
+        
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .app-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .app-card:hover::before {
+            opacity: 1;
+        }
+        
+        .app-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+        }
+        
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff8c00, #ffd700, #ff6b35);
+            background-size: 200% 200%;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 3rem;
+            color: #1a1a2e;
+            animation: appIconGlow 3s infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes appIconGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .app-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #e0e0ff;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .earnings {
+            font-size: 1.4rem;
+            color: #4cd137;
+            margin: 20px 0;
+            font-weight: 700;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .app-card .cta-button {
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonials-section {
+            margin: 80px 0;
+        }
+        
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px 35px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 6rem;
+            color: rgba(255, 215, 0, 0.3);
+            font-family: serif;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e0e0ff;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff8c00, #ffd700);
+            margin-right: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-weight: 700;
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-earnings {
+            color: #4cd137;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .sharing {
+            text-align: center;
+            margin: 80px 0 60px;
+            padding: 50px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+        }
+        
+        .sharing-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+        
+        .sharing-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #e0e0ff;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 2.2rem;
+            color: #fff;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            background: inherit;
+            opacity: 0.8;
+            z-index: -1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .whatsapp { background: #25D366; }
+        .facebook { background: #3b5998; }
+        .twitter { background: #1DA1F2; }
+        .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .telegram { background: #0088cc; }
+        .linkedin { background: #0077b5; }
+        
+        .countdown-timer {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff4444;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .countdown-title {
+            color: #ff4444;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 68, 68, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 70px;
+        }
+        
+        .countdown-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff4444;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #ffcccc;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: #e0e0ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #ffd700;
+        }
+        
+        .disclaimer {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-top: 30px;
+            line-height: 1.6;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff8c00, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.5);
+        }
+        
+        /* Loading animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin-bottom: 20px;
+                margin-right: 0;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .apps {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-icons {
+                gap: 15px;
+            }
+            
+            .social-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .play-icon {
+                font-size: 5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .feature-icon {
+                font-size: 3rem;
+            }
+            
+            .step-number {
+                font-size: 2rem;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .app-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Animation classes */
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-fade-in.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-slide-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-slide-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-slide-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-slide-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-scale.animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>💰 Financial Insight AI</h1>
-    <p>Ask a financial question and get AI-powered insights!</p>
-    <textarea id="question" rows="4" placeholder="E.g. Should I invest in gold in 2025?"></textarea>
-    <button onclick="askAI()">Ask AI</button>
-    <div class="response" id="response">AI response will appear here.</div>
-  </div>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
 
-  <script>
-    const apiKey = "AIzaSyBIjZ1Zj1ZMO2JWUE3XNpDPmc0ewgYHqPE"; // ❗ Replace with your real Gemini API Key
-
-    async function askAI() {
-      const question = document.getElementById("question").value.trim();
-      const responseBox = document.getElementById("response");
-      
-      if (!question) {
-        responseBox.innerText = "❗ Please enter a question.";
-        return;
-      }
-
-      responseBox.innerText = "⏳ Thinking...";
-
-      try {
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=" + apiKey, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: question }] }]
-          })
+    <div class="container">
+        <header class="animate-fade-in">
+            <h1>🚀 Earn Lakhs Using Mobile & AI Tools!</h1>
+            <p class="subtitle">Create viral money-making web pages with AI - no coding required! Perfect for beginners looking to earn online instantly.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="25000">0</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="50000">0</span>
+                    <span class="stat-label">₹ Earned Last Month</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="98">0</span>
+                    <span class="stat-label">% Success Rate</span>
+                </div>
+            </div>
+            
+            <a href="#video" class="cta-button">
+                <i class="fas fa-play-circle"></i> WATCH FREE VIDEO
+            </a>
+            
+            <div class="countdown-timer">
+                <div class="countdown-title">⏰ Limited Time Offer Ends In:</div>
+                <div class="countdown-display" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">23</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">59</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">59</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="video-container animate-scale" id="video">
+            <div class="video-placeholder" onclick="playVideo()">
+                <i class="fas fa-play play-icon"></i>
+                <div class="video-overlay">
+                    <div class="video-title">🎯 Complete AI Money Making System</div>
+                    <div class="video-description">Watch how Rajesh earned ₹75,000 in his first month using just his mobile phone</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card animate-fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="feature-title">📱 Mobile-First Design</h3>
+                <p class="feature-description">Create stunning pages directly from your smartphone - no computer needed! Our AI builder works perfectly on any mobile device.</p>
+            </div>
+            
+            <div class="feature-card animate-fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 class="feature-title">🤖 AI-Powered Tools</h3>
+                <p class="feature-description">Leverage cutting-edge AI to design high-converting pages in minutes. Our smart algorithms optimize for maximum earnings.</p>
+            </div>
+            
+            <div class="feature-card animate-fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <h3 class="feature-title">🚀 Viral Sharing</h3>
+                <p class="feature-description">Optimized for sharing on WhatsApp, Facebook & other social platforms. Built-in viral mechanics increase your reach exponentially.</p>
+            </div>
+        </div>
+        
+        <div class="steps">
+            <h2 class="section-title animate-fade-in">How It Works</h2>
+            
+            <div class="step animate-slide-left">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">🎯 Choose Your Niche</h3>
+                    <p class="step-description">Select from trending money-making niches like affiliate marketing, dropshipping, or online courses. Our AI suggests the most profitable options based on current trends and market analysis.</p>
+                </div>
+            </div>
+            
+            <div class="step animate-slide-right">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">⚡ Generate Your Page</h3>
+                    <p class="step-description">Use our AI builder to create a professional landing page in minutes. Just input your topic and let the AI handle design, content, and optimization automatically.</p>
+                </div>
+            </div>
+            
+            <div class="step animate-slide-left">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">💰 Add Income Streams</h3>
+                    <p class="step-description">Integrate affiliate links, ad spaces, and our recommended earning apps to maximize your revenue potential. Multiple income sources = higher earnings!</p>
+                </div>
+            </div>
+            
+            <div class="step animate-slide-right">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">📈 Share & Earn</h3>
+                    <p class="step-description">Share your page on WhatsApp groups, social media, and messaging apps. Track your earnings in real-time with our advanced analytics dashboard!</p>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title animate-fade-in">💎 Top Earning Apps Integration</h2>
+        <div class="apps">
+            <div class="app-card animate-scale">
+                <div class="app-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h3 class="app-title">Cash Rewards Pro</h3>
+                <p class="app-description">Complete simple tasks like surveys, app downloads, and earn instant cash rewards</p>
+                <div class="earnings">💸 Earn ₹500-₹2000 daily</div>
+                <button class="cta-button" onclick="openApp('cash-rewards')">Get App Now</button>
+            </div>
+            
+            <div class="app-card animate-scale">
+                <div class="app-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3 class="app-title">Affiliate Profits</h3>
+                <p class="app-description">Promote top products and earn high commissions on every sale you generate</p>
+                <div class="earnings">💰 ₹1000-₹10,000 per sale</div>
+                <button class="cta-button" onclick="openApp('affiliate')">Join Now</button>
+            </div>
+            
+            <div class="app-card animate-scale">
+                <div class="app-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3 class="app-title">Video Earnings</h3>
+                <p class="app-description">Watch videos, complete offers and participate in daily challenges</p>
+                <div class="earnings">🎬 ₹300-₹1500 daily</div>
+                <button class="cta-button" onclick="openApp('video-earnings')">Start Earning</button>
+            </div>
+            
+            <div class="app-card animate-scale">
+                <div class="app-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <h3 class="app-title">Gaming Rewards</h3>
+                <p class="app-description">Play games, reach levels, and earn real money while having fun</p>
+                <div class="earnings">🎮 ₹400-₹2500 daily</div>
+                <button class="cta-button" onclick="openApp('gaming')">Play & Earn</button>
+            </div>
+        </div>
+        
+        <div class="testimonials-section">
+            <h2 class="section-title animate-fade-in">🌟 Success Stories</h2>
+            
+            <div class="testimonials">
+                <div class="testimonial animate-fade-in">
+                    <p class="testimonial-content">"I made ₹75,000 in my first month! This method actually works. The AI page builder is incredible - I created a professional page in just 15 minutes and started earning immediately."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <div class="author-name">Rajesh Kumar</div>
+                            <div class="author-earnings">💰 ₹3.2 lakhs earned in 4 months</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial animate-fade-in">
+                    <p class="testimonial-content">"As a college student, this has been life-changing. I earn ₹800-₹2000 daily without affecting my studies. The WhatsApp sharing feature is genius and brings consistent income!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <div class="author-name">Priya Sharma</div>
+                            <div class="author-earnings">🎓 ₹1.8 lakhs earned in 3 months</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial animate-fade-in">
+                    <p class="testimonial-content">"After losing my job, I started with this method. Now I'm earning more than my previous salary. The AI tools make everything so easy that even my grandmother could do it!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <div class="author-name">Amit Patel</div>
+                            <div class="author-earnings">💼 ₹4.7 lakhs earned in 5 months</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial animate-fade-in">
+                    <p class="testimonial-content">"Working from home was a dream until I found this system. Now I manage my family and earn ₹40,000+ monthly. The passive income streams are amazing!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <div class="author-name">Sunita Devi</div>
+                            <div class="author-earnings">🏠 ₹2.4 lakhs earned in 6 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sharing animate-fade-in">
+            <h2 class="sharing-title">🚀 Share This Opportunity</h2>
+            <p class="sharing-subtitle">Help others earn while increasing your own income through our referral program! Earn ₹500 for every successful referral.</p>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon whatsapp" data-platform="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="social-icon facebook" data-platform="facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-icon twitter" data-platform="twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-icon instagram" data-platform="instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon telegram" data-platform="telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="#" class="social-icon linkedin" data-platform="linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            
+            <a href="#" class="cta-button" onclick="startEarning()">
+                <i class="fas fa-rocket"></i> Get Started Now
+            </a>
+        </div>
+        
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">🚀 AI Money Mastery</div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Support</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                </div>
+                <p>© 2023 AI Money Mastery. All rights reserved.</p>
+                <p class="disclaimer">
+                    <strong>Disclaimer:</strong> Results may vary based on individual effort and time invested. This is not a guaranteed income program. The examples shown are exceptional results and not typical. Please invest responsibly and only what you can afford. Past performance does not guarantee future results.
+                </p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <script>
+        // Page Loading
+        window.addEventListener('load', function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 500);
+            }, 1000);
         });
 
-        const data = await res.json();
-
-        if (data.candidates && data.candidates.length > 0) {
-          responseBox.innerText = data.candidates[0].content.parts[0].text;
-        } else {
-          responseBox.innerText = "⚠️ No response from AI.";
+        // Smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, { 
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            // Observe all animated elements
+            document.querySelectorAll('.animate-fade-in, .animate-slide-left, .animate-slide-right, .animate-scale').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Counter animation for stats
+            function animateCounter(element) {
+                const target = parseInt(element.getAttribute('data-target'));
+                const duration = 2000; // 2 seconds
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current).toLocaleString();
+                }, 16);
+            }
+            
+            // Animate counters when they come into view
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                counterObserver.observe(counter);
+            });
+            
+            // Countdown Timer
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const tomorrow = new Date(now + 24 * 60 * 60 * 1000).getTime();
+                const distance = tomorrow - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // Scroll to top button
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            });
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Social sharing functionality
+            document.querySelectorAll('.social-icon').forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const platform = this.getAttribute('data-platform');
+                    shareOnPlatform(platform);
+                });
+            });
+        });
+        
+        // Video play functionality
+        function playVideo() {
+            const videoContainer = document.querySelector('.video-placeholder');
+            
+            // Create video element
+            const video = document.createElement('iframe');
+            video.src = 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1';
+            video.width = '100%';
+            video.height = '100%';
+            video.style.position = 'absolute';
+            video.style.top = '0';
+            video.style.left = '0';
+            video.style.border = 'none';
+            video.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            video.allowFullscreen = true;
+            
+            // Replace placeholder with video
+            videoContainer.innerHTML = '';
+            videoContainer.appendChild(video);
+            
+            // Track video play event
+            trackEvent('video_play', 'engagement', 'main_video');
         }
-      } catch (error) {
-        console.error(error);
-        responseBox.innerText = "❌ Error fetching response.";
-      }
-    }
-  </script>
+        
+        // App opening functionality
+        function openApp(appType) {
+            const apps = {
+                'cash-rewards': {
+                    name: 'Cash Rewards Pro',
+                    url: 'https://play.google.com/store/apps',
+                    description: 'Complete tasks and earn cash'
+                },
+                'affiliate': {
+                    name: 'Affiliate Profits',
+                    url: 'https://affiliate-platform.com',
+                    description: 'Earn commissions on sales'
+                },
+                'video-earnings': {
+                    name: 'Video Earnings',
+                    url: 'https://video-platform.com',
+                    description: 'Watch videos and earn'
+                },
+                'gaming': {
+                    name: 'Gaming Rewards',
+                    url: 'https://gaming-platform.com',
+                    description: 'Play games and earn money'
+                }
+            };
+            
+            const app = apps[appType];
+            if (app) {
+                // Show loading animation
+                showNotification(`Opening ${app.name}...`, 'info');
+                
+                // Simulate app opening delay
+                setTimeout(() => {
+                    window.open(app.url, '_blank');
+                    trackEvent('app_open', 'conversion', appType);
+                }, 1000);
+            }
+        }
+        
+        // Social sharing functions
+        function shareOnPlatform(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent('🚀 Earn Lakhs Using Mobile & AI Tools!');
+            const text = encodeURIComponent('Check out this amazing way to earn money using just your mobile and AI tools! 💰 Earn up to ₹50,000/month with no investment. Watch the free video now:');
+            
+            const shareUrls = {
+                'whatsapp': `https://wa.me/?text=${text}%20${url}`,
+                'facebook': `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+                'twitter': `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+                'instagram': `https://www.instagram.com/`,
+                'telegram': `https://t.me/share/url?url=${url}&text=${text}`,
+                'linkedin': `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
+            };
+            
+            if (shareUrls[platform]) {
+                window.open(shareUrls[platform], '_blank', 'width=600,height=400');
+                trackEvent('social_share', 'engagement', platform);
+                
+                // Show success message
+                showNotification(`Shared on ${platform.charAt(0).toUpperCase() + platform.slice(1)}! 🎉`, 'success');
+            }
+        }
+        
+        // Start earning function
+        function startEarning() {
+            showNotification('Redirecting to registration...', 'info');
+            
+            setTimeout(() => {
+                // In a real implementation, this would redirect to a registration page
+                alert('🎉 Welcome to AI Money Mastery!\n\nYou will be redirected to our secure registration page where you can:\n\n✅ Create your free account\n✅ Access the AI page builder\n✅ Start earning immediately\n\nGet ready to transform your financial future!');
+                trackEvent('start_earning', 'conversion', 'main_cta');
+            }, 1000);
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span class="notification-message">${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+            `;
+            
+            // Add notification styles if not already added
+            if (!document.querySelector('#notification-styles')) {
+                const styles = document.createElement('style');
+                styles.id = 'notification-styles';
+                styles.textContent = `
+                    .notification {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: rgba(0, 0, 0, 0.9);
+                        color: white;
+                        padding: 15px 20px;
+                        border-radius: 10px;
+                        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                        z-index: 10000;
+                        animation: slideInRight 0.3s ease;
+                        max-width: 300px;
+                        backdrop-filter: blur(10px);
+                    }
+                    .notification-success { border-left: 4px solid #4cd137; }
+                    .notification-info { border-left: 4px solid #ffd700; }
+                    .notification-error { border-left: 4px solid #ff4444; }
+                    .notification-content {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 10px;
+                    }
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        color: white;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                        padding: 0;
+                        width: 20px;
+                        height: 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        // Event tracking (for analytics)
+        function trackEvent(action, category, label) {
+            // In a real implementation, this would send data to analytics
+            console.log(`Event tracked: ${action} | ${category} | ${label}`);
+            
+            // Example: Google Analytics 4
+            // gtag('event', action, {
+            //     event_category: category,
+            //     event_label: label
+            // });
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('mousemove', function(e) {
+            const cursor = document.querySelector('.cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(255, 215, 0, 0.8) 0%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transition: transform 0.1s ease;
+                `;
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursor2 = document.querySelector('.cursor');
+            cursor2.style.left = (e.clientX - 10) + 'px';
+            cursor2.style.top = (e.clientY - 10) + 'px';
+        });
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Press 'S' to scroll to sharing section
+            if (e.key.toLowerCase() === 's' && !e.ctrlKey && !e.altKey) {
+                document.querySelector('.sharing').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Press 'V' to scroll to video
+            if (e.key.toLowerCase() === 'v' && !e.ctrlKey && !e.altKey) {
+                document.querySelector('#video').scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Press 'T' to scroll to top
+            if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.altKey) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+        
+        // Performance optimization
+        let ticking = false;
+        function updateScrollEffects() {
+            // Add parallax effect to header
+            const header = document.querySelector('header');
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            if (header) {
+                header.style.transform = `translateY(${rate}px)`;
+            }
+            
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', function() {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        });
+        
+        // Add some Easter eggs
+        let clickCount = 0;
+        document.querySelector('h1').addEventListener('click', function() {
+            clickCount++;
+            if (clickCount === 5) {
+                showNotification('🎉 Easter Egg Found! You get an extra ₹100 bonus on signup!', 'success');
+                this.style.animation = 'textGlow 0.5s ease-in-out 3';
+            }
+        });
+    </script>
 </body>
 </html>
